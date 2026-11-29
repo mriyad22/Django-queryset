@@ -22,7 +22,8 @@ def ecommerce(request):
         max_ratings = Max('reviews__rating',  default=0.0),
         min_ratings = Min('reviews__rating',  default=0.0),
         
-        final_price = F('price') - F('discount')
+        final_price = F('price') - F('discount'),
+        total_revenue = Sum("product_order__price", distinct=True)
     )
 
     context = {

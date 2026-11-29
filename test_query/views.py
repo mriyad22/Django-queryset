@@ -5,6 +5,7 @@ from .models import *
 
 def data_veiw(request):
     
+    
     return render(request, 'home.html')
 
 
