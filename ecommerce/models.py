@@ -11,6 +11,7 @@ class Product(models.Model):
     name = models.CharField(max_length=100)
     price = models.DecimalField(max_digits=10, decimal_places=2)
     discount = models.DecimalField(max_digits=10, decimal_places=2, null=True)
+    is_available = models.BooleanField(default=False)
     
     def __str__(self):
         return f"{self.user} - {self.user.username}"
@@ -36,3 +37,4 @@ class Review(models.Model):
     )
     rating = models.PositiveSmallIntegerField()
     comment = models.TextField(blank=True)
+    is_approved = models.BooleanField(default=False)
