@@ -41,7 +41,7 @@ INSTALLED_APPS = [
     "debug_toolbar",
 
     #--> my apps
-    'test_query',
+    'prefetch_related',
     'annotate_project',
 
 ]
