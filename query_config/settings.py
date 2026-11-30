@@ -42,7 +42,7 @@ INSTALLED_APPS = [
 
     #--> my apps
     'test_query',
-    'ecommerce',
+    'annotate_project',
 
 ]
 
