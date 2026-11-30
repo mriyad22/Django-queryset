@@ -43,7 +43,7 @@ INSTALLED_APPS = [
     #--> my apps
     'prefetch_related',
     'annotate_project',
-
+    'aggregate_project',
 ]
 
 MIDDLEWARE = [
