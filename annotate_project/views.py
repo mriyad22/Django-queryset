@@ -2,6 +2,7 @@ from django.shortcuts import render
 from .models import *
 from django.db.models import Count, Avg, Sum, Max, Min, F, Q
 from django.db.models.functions import Round
+from django.contrib.auth.decorators import login_required
 
 
 
@@ -11,7 +12,7 @@ F() Expression is used to compare or perform calculations involving the value of
 """
 
 
-
+@login_required
 def ecommerce(request):
     # products = Product.objects.all()
     products = Product.objects.filter(user = request.user).annotate(
@@ -29,8 +30,14 @@ def ecommerce(request):
         final_price = F('price') - F('discount'),
         total_revenue = Sum("product_order__price", distinct=True)
     )
+    
+    orders = Order.objects.aggregate(
+        total_revenue = Sum('price'),
+        total_order = Count('id')
+    )
 
     context = {
-        'products': products
+        'products': products,
+        'order' : orders
     }
     return render(request, 'ecommerce.html', context)
