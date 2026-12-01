@@ -9,7 +9,7 @@ def register_page(request):
     form = RegisterFrom(request.POST or None)
     if request.method == 'POST' and form.is_valid():
         form.save()
-        return redirect('test_query:login')
+        return redirect('prefetch_related:login')
 
     context = {
         'form': form,
@@ -27,7 +27,7 @@ def login_page(request):
         user = form.get_user()
         if user:
             login(request, user)
-            return redirect('test_query:data')
+            return redirect('prefetch_related:data')
 
     context = {
         'form': form,
@@ -41,4 +41,4 @@ def login_page(request):
 #--------> Logout Page
 def logout_page(request):
     logout(request)
-    return redirect('test_query:login')
+    return redirect('prefetch_related:login_page')

@@ -22,5 +22,6 @@ from debug_toolbar.toolbar import debug_toolbar_urls
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('', include('prefetch_related.urls')),
-    path('', include('annotate_project.urls')),
+    path('annotate/', include('annotate_project.urls')),
+    path('aggregate/', include('aggregate_project.urls')),
 ] + debug_toolbar_urls()

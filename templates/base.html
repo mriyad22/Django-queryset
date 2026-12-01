@@ -20,13 +20,13 @@
                 </li>
                 
                 <li class="nav-item dropdown">
-                  <a class="nav-link dropdown-toggle" href="{% url 'test_query:register' %}" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                  <a class="nav-link dropdown-toggle" href="{% url 'prefetch_related:register' %}" role="button" data-bs-toggle="dropdown" aria-expanded="false">
                     Auth
                   </a>
                   <ul class="dropdown-menu">
-                    <li><a class="dropdown-item" href="{% url 'test_query:register' %}">register</a></li>
-                    <li><a class="dropdown-item" href="{% url 'test_query:login' %}">login</a></li>
-                    <li><a class="dropdown-item" href="{% url 'test_query:logout' %}">logout</a></li>
+                    <li><a class="dropdown-item" href="{% url 'prefetch_related:register' %}">register</a></li>
+                    <li><a class="dropdown-item" href="{% url 'prefetch_related:login_page' %}">login</a></li>
+                    <li><a class="dropdown-item" href="{% url 'prefetch_related:logout' %}">logout</a></li>
                   </ul>
                 </li>
 
@@ -34,16 +34,16 @@
 
 
                 <li class="nav-item">
-                <a class="nav-link active" aria-current="page" href="{% url 'ecommerce:ecommerce' %}">Ecommerce</a>
+                <a class="nav-link active" aria-current="page" href="{% url 'annotate_project:ecommerce' %}">Annotate</a>
                 </li>
                 <li class="nav-item">
-                <a class="nav-link active" aria-current="page" href="#">Company</a>
+                <a class="nav-link active" aria-current="page" href="{% url 'aggregate:order' %}">Aggregate</a>
                 </li>
                 <li class="nav-item">
                 <a class="nav-link active" aria-current="page" href="/">Category</a>
                 </li>
                 <li class="nav-item">
-                <a class="nav-link active" aria-current="page" href="{% url 'test_query:job' %}">jobs</a>
+                <a class="nav-link active" aria-current="page" href="{% url 'prefetch_related:job' %}">jobs</a>
                 </li>
             </ul>
             </div>

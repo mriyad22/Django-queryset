@@ -4,6 +4,11 @@
    <div class="container">
     <h3> Ecommerce data here </h3>
 
+    <ul class="list-group col-4 mb-4">
+      <li class="list-group-item">Total Revenue: {{order.total_revenue}} <b>৳</b></li>
+      <li class="list-group-item">Total Order: {{order.total_order}}</li>
+   </ul>
+
       <div class="row">
          {% for p in products %}
          <div class="col-md-4 mb-4">
