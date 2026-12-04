@@ -13,7 +13,7 @@ F() Expression is used to compare or perform calculations involving the value of
 
 
 @login_required
-def ecommerce(request):
+def annotate_view(request):
     # products = Product.objects.all()
     products = Product.objects.filter(user = request.user).annotate(
         total_orders = Count('product_order', distinct=True), #--> Keep in mind that `total_orders` is not a database field in your model; it is a calculated attribute derived from the QuerySet.
@@ -40,4 +40,4 @@ def ecommerce(request):
         'products': products,
         'order' : orders
     }
-    return render(request, 'ecommerce.html', context)
+    return render(request, 'annotate.html', context)

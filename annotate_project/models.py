@@ -1,7 +1,6 @@
 from django.db import models
 from prefetch_related.models import User
 
-# Create your models here.
 class Product(models.Model):
     user = models.ForeignKey(
         User,
